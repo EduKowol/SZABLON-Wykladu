@@ -74,6 +74,15 @@
 \pgfdeclareimage[height=0.75cm]{whitelogo}{assets/po-symbol-white.pdf}
 \newcommand{\@logo}{logo}
 \newcommand{\@colorsymbol}{assets/po-symbol-blue.pdf}
+% Spójne kolory bloków na jasnych i kolorowych slajdach.
+\newcommand{\@institutionblocks}{%
+  \setbeamercolor{block title}{fg=white,bg=maincolor}%
+  \setbeamercolor{block body}{fg=darkgray,bg=maincolor!7!white}%
+  \setbeamercolor{block title alerted}{fg=white,bg=sintefred}%
+  \setbeamercolor{block body alerted}{fg=darkgray,bg=sintefred!7!white}%
+  \setbeamercolor{block title example}{fg=white,bg=sintefdarkgreen}%
+  \setbeamercolor{block body example}{fg=darkgray,bg=sintefdarkgreen!7!white}%
+}
 % Kolorystyka niezależna od wyboru logo uczelni / wydziału.
 \newcommand{\institutioncolor}[1]{%
   \ifstrequal{#1}{niebieski}{%
@@ -90,20 +99,18 @@
 %       document itself, but NOT for normal text foreground.
 %       \themecolor should only be called from the preamble.
 \newcommand{\themecolor}[1]{
+  \@institutionblocks
   \ifstrequal{#1}{main}{%
     \setbeamercolor{footline}{fg=white}
     \setbeamercolor{normal text}{fg=white,bg=maincolor}
     \setbeamercolor{structure}{fg=white}
     \renewcommand{\@logo}{whitelogo}
-    \setbeamercolor{block title}{fg=maincolor,bg=sintefgrey}
-    \setbeamercolor{block body}{fg=darkgray,bg=sintefgrey}
+    \setbeamercolor{block title}{fg=maincolor,bg=white}
   }{%
     \setbeamercolor{footline}{fg=darkgray}
     \setbeamercolor{normal text}{fg=darkgray,bg=white}
     \setbeamercolor{structure}{fg=maincolor}
     \renewcommand{\@logo}{logo}
-    \setbeamercolor{block title}{fg=white,bg=maincolor}
-    \setbeamercolor{block body}{fg=darkgray,bg=sintefgrey}
   }
 }
 \themecolor{white} % Default: white theme
@@ -111,6 +118,7 @@
 \setbeamercolor{title}{fg=maincolor,bg=white}
 \setbeamercolor{frametitle}{bg=}
 \setbeamercolor{alerted text}{fg=sintefred}
+\setbeamercolor{example text}{fg=sintefdarkgreen}
 \setbeamercolor{author}{fg=black}
 \setbeamercolor{date}{fg=black}
 
