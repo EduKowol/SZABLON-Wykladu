@@ -45,6 +45,8 @@
 \newcommand{\@footlinepayoff}{\@footlineauthor\inserttitle}
 \newcommand{\footlinepayoff}[1]{\renewcommand{\@footlinepayoff}{#1}}
 % Define footline content
+\newif\ifshowlectureprogress
+\showlectureprogressfalse
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\textwidth,ht=5mm,dp=3mm,rightskip=1cm,leftskip=1cm]{footline}
     \insertframenumber/\inserttotalframenumber
@@ -52,6 +54,22 @@
       \usebeamerfont{footline}\hfill\@footlinepayoff
     }
   \end{beamercolorbox}
+  \ifshowlectureprogress
+    \begin{tikzpicture}[remember picture,overlay]
+      \pgfmathsetmacro{\progressfraction}{min(1,max(0,\insertframenumber/max(1,\inserttotalframenumber)))}%
+      \ifdefstring{\@logo}{whitelogo}{%
+        \def\progressforeground{white}%
+        \def\progressbackground{white!25!maincolor}%
+      }{%
+        \def\progressforeground{maincolor}%
+        \def\progressbackground{maincolor!15!white}%
+      }%
+      \fill[\progressbackground] (current page.south west)
+        rectangle ([yshift=0.6mm]current page.south east);
+      \fill[\progressforeground] (current page.south west)
+        rectangle ([xshift=\progressfraction\paperwidth,yshift=0.6mm]current page.south west);
+    \end{tikzpicture}%
+  \fi
 }
 
 % Set footline AND coordinate blocks with it
