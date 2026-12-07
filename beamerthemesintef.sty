@@ -195,6 +195,15 @@
 \newcommand{\@TitleBackground}{}
 \newbool{potitle}
 \newcommand{\titlebackgroundpo}{\booltrue{potitle}}
+% Wybór pełnego logo na slajdzie tytułowym: uczelnia lub weaii.
+\newcommand{\@institutionlogo}{assets/po-logo-white.pdf}
+\newcommand{\institutionlogo}[1]{%
+  \ifstrequal{#1}{uczelnia}{%
+    \renewcommand{\@institutionlogo}{assets/po-logo-white.pdf}%
+  }{\ifstrequal{#1}{weaii}{%
+    \renewcommand{\@institutionlogo}{assets/weaii-logo-white.pdf}%
+  }{\PackageError{beamerthemesintef}{Nieznany wariant logo: #1}{Uzyj uczelnia lub weaii.}}}%
+}
 \newcommand{\titlebackground}{\@ifstar{\SplitBackground}{\FullBackground}}
 \newcommand{\FullBackground}[1]{\renewcommand{\@TitleBackground}{#1}}
 \newcommand{\SplitBackground}[1]{%
@@ -215,7 +224,7 @@
         % Odstęp od krawędzi i skosu pozostawia pole ochronne znaku.
         \node[anchor=south east,inner sep=0pt]
           at ([xshift=-0.7cm,yshift=0.7cm]current page.south east)
-          {\includegraphics[width=5cm]{assets/po-logo-white.pdf}};
+          {\includegraphics[width=5cm]{\@institutionlogo}};
       \end{tikzpicture}%
     }%
   }{%
