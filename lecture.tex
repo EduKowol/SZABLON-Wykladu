@@ -218,6 +218,107 @@
     \end{exampleblock}
 \end{frame}
 
+% Gotowe układy do kopiowania do kolejnych wykładów.
+\section{Przykładowe układy}
+
+% UKŁAD 1: porównanie w dwóch kolumnach.
+\begin{frame}{Dwie kolumny}
+    \framesubtitle{Porównanie dwóch sposobów pracy}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Repozytorium lokalne}
+                \begin{itemize}
+                    \item Znajduje się na komputerze użytkownika.
+                    \item Pozwala zatwierdzać zmiany bez internetu.
+                    \item Przechowuje historię projektu.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Repozytorium zdalne}
+                \begin{itemize}
+                    \item Znajduje się na serwerze.
+                    \item Umożliwia wymianę zmian w zespole.
+                    \item Synchronizuje się z repozytorium lokalnym.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% UKŁAD 2: rysunek wektorowy z numerowanym podpisem.
+% Rysunek TikZ można zastąpić przez \includegraphics[width=...]{images/plik}.
+\begin{frame}{Rysunek z podpisem}
+    \framesubtitle{Schemat wymiany zmian}
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}[
+            box/.style={draw=maincolor,fill=maincolor!7!white,
+                rounded corners,minimum width=3.5cm,minimum height=1.1cm,
+                align=center,text=darkgray},
+            >=stealth]
+            \node[box] (local) at (0,0) {Repozytorium\\lokalne};
+            \node[box] (remote) at (7,0) {Repozytorium\\zdalne};
+            \draw[->,thick,maincolor] (local.15) --
+                node[above,font=\small] {\texttt{git push}} (remote.165);
+            \draw[->,thick,maincolor] (remote.195) --
+                node[below,font=\small] {\texttt{git fetch}} (local.345);
+        \end{tikzpicture}
+        \caption{Wysyłanie zmian na serwer i pobieranie zmian z serwera.}
+    \end{figure}
+\end{frame}
+
+% UKŁAD 3: równanie z objaśnieniem symboli i krótkim przykładem.
+\begin{frame}{Równanie i jego interpretacja}
+    \framesubtitle{Prawo Ohma}
+    \begin{equation}
+        U = R I
+        \label{eq:przyklad-prawo-ohma}
+    \end{equation}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.43\textwidth}
+            \begin{block}{Oznaczenia}
+                \begin{tabular}{@{}ll@{}}
+                    $U$ & napięcie [V] \\
+                    $R$ & rezystancja [$\Omega$] \\
+                    $I$ & natężenie prądu [A]
+                \end{tabular}
+            \end{block}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+            \begin{exampleblock}{Przykład obliczenia}
+                Dla $R=10\,\Omega$ i $I=0{,}5\,\mathrm{A}$:
+                \[
+                    U=10\cdot 0{,}5=5\,\mathrm{V}.
+                \]
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% UKŁAD 4: kod wymaga opcji [fragile] przy środowisku frame.
+\begin{frame}[fragile]{Kod z objaśnieniem}
+    \framesubtitle{Sprawdzenie stanu i zapisanie zmian w Git}
+    \begin{lstlisting}[language=bash,basicstyle=\ttfamily\small,
+        keywordstyle=\color{maincolor}\bfseries,
+        commentstyle=\color{codegray},numbers=left,
+        numberstyle=\tiny\color{codegray},numbersep=8pt,
+        backgroundcolor=\color{maincolor!5!white},
+        frame=single,rulecolor=\color{maincolor!35!white},
+        breaklines=true,showstringspaces=false]
+# Sprawdz stan projektu
+git status
+
+# Przygotuj plik i zapisz zmiany
+git add lecture.tex
+git commit -m "Aktualizacja wykladu"
+    \end{lstlisting}
+    \begin{block}{Co robi ten kod?}
+        Sprawdza stan repozytorium, przygotowuje wskazany plik
+        i tworzy nowe zatwierdzenie.
+    \end{block}
+\end{frame}
+
 \section{Literatura}
 \begin{frame}{Literatura}
 	%	[allowframebreaks]
