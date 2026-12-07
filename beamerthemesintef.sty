@@ -73,6 +73,17 @@
 \pgfdeclareimage[height=0.75cm]{logo}{assets/po-symbol-blue.pdf}
 \pgfdeclareimage[height=0.75cm]{whitelogo}{assets/po-symbol-white.pdf}
 \newcommand{\@logo}{logo}
+\newcommand{\@colorsymbol}{assets/po-symbol-blue.pdf}
+% Kolorystyka niezależna od wyboru logo uczelni / wydziału.
+\newcommand{\institutioncolor}[1]{%
+  \ifstrequal{#1}{niebieski}{%
+    \colorlet{maincolor}{poblue}%
+    \renewcommand{\@colorsymbol}{assets/po-symbol-blue.pdf}%
+  }{\ifstrequal{#1}{fioletowy}{%
+    \colorlet{maincolor}{popurple}%
+    \renewcommand{\@colorsymbol}{assets/po-symbol-purple.pdf}%
+  }{\PackageError{beamerthemesintef}{Nieznana kolorystyka: #1}{Uzyj niebieski lub fioletowy.}}}%
+}
 
 % Set colours
 % NOTE! Beamer colors should be set in the preamble. It often works fine in the 
@@ -137,7 +148,7 @@
     \hbox{\hskip0.95cm\ifdefstring{\@logo}{whitelogo}{%
       \includegraphics[height=0.95cm]{assets/po-symbol-white.pdf}%
     }{%
-      \includegraphics[height=0.95cm]{assets/po-symbol-blue.pdf}%
+      \includegraphics[height=0.95cm]{\@colorsymbol}%
     }}%
     \vfil
   }%
@@ -146,7 +157,8 @@
 % Define frame title and subtitle layout
 \setbeamertemplate{frametitle}{%
   \vspace*{-3.5ex}
-  \begin{beamercolorbox}[leftskip=1.35cm]{frametitle}%
+  \hspace*{1.35cm}%
+  \begin{beamercolorbox}[wd=\dimexpr\textwidth-1.35cm\relax]{frametitle}%
     \usebeamerfont{frametitle}\insertframetitle\\
     \usebeamerfont{framesubtitle}\insertframesubtitle
   \end{beamercolorbox}
