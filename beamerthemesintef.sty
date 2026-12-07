@@ -295,6 +295,9 @@
 }
 
 % Define backmatter
+\newif\ifshowainote
+\showainotefalse
+\newcommand{\ainotetext}{Materiały do wykładu przygotowano z pomocą narzędzi sztucznej inteligencji (AI).}
 \newcommand{\backmatter}[1][]{
   \begingroup
   \themecolor{main}
@@ -308,6 +311,10 @@
         \vspace{5mm}
       }
       \Large \textsl{\\ Thank you for listening! \\ Any questions?}
+      \ifshowainote
+        \par\vspace{9mm}
+        {\scriptsize\upshape\ainotetext\par}
+      \fi
     \end{minipage}
   \end{frame}
   \endgroup
