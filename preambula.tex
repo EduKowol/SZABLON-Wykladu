@@ -1,0 +1,114 @@
+% Wspólna preambuła szablonu wykładów. Aktualizuj razem z motywem i assets/.
+% Ustawienia konkretnego wykładu pozostają w lecture.tex.
+
+% Pakiety, style kodu i polecenia pomocnicze.
+\usepackage[polish]{babel}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+\fi
+\usepackage{polski}
+\usepackage[T1]{fontenc}
+
+\usepackage{adjustbox} % do automatycznego przycinania rysunku
+
+\usepackage{amsfonts,amsmath,oldgerm}
+\usetheme{sintef}
+
+\setbeamertemplate{caption}[numbered]  % dodaje w beamerze numeracje rysunków
+
+\usepackage[os=win]{menukeys}
+\usepackage{array}  % Pakiet potrzebny do wyrównania kolumn
+\usepackage{booktabs} % Pakiet do lepszych linii w tabelach
+\usepackage{xcolor} % Pakiet do kolorowania tekstu
+\usepackage{ragged2e} % do justowania tekstu w beamerze
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+\newcommand{\listingsttfamily}{\fontfamily{SourceCodePro-TLF}\small}
+
+\usepackage{listings} % do wyświetlania kodu
+\lstdefinestyle{mystyle}{
+	commentstyle=\color{codegray},
+	basicstyle=\listingsttfamily,
+	tabsize=4
+}
+
+\lstdefinestyle{myTex}{
+	language=[LaTeX]TeX,    % ustawienie języka na LaTeX
+	basicstyle=\ttfamily,    % podstawowy styl tekstu (maszynopis)
+	keywordstyle=\color{blue}\bfseries, % styl dla słów kluczowych
+	commentstyle=\color{green},         % styl dla komentarzy
+	stringstyle=\color{red},            % styl dla stringów
+	numbers=left,                       % numeracja linii po lewej stronie
+	numberstyle=\tiny,                  % styl numeracji linii
+	stepnumber=1,                       % numeruj co jedną linię
+	numbersep=10pt,                     % odstęp między numerem linii a kodem
+	showstringspaces=false,             % nie pokazuj spacji w stringach
+	breaklines=true,                    % dziel linie, gdy są zbyt długie
+	frame=single,                       % obramowanie wokół kodu
+}
+
+\lstdefinestyle{bash}{
+	language=bash,                   % Ustawienie języka na Bash
+	backgroundcolor=\color{white},   % wybierz kolor tła
+	basicstyle=\ttfamily, 			 % wybierz czcionkę
+	breaklines=true,                 % automatyczne łamanie linii
+	captionpos=b,                    % podpis na dole
+	keywordstyle=\color{blue},       % kolor słów kluczowych
+	commentstyle=\color{green},      % kolor komentarzy
+	stringstyle=\color{red},         % kolor stringów
+	numbers=left,                       % numeracja linii po lewej stronie
+	numberstyle=\tiny,                  % styl numeracji linii
+	numbersep=10pt,
+	frame=single,
+	showstringspaces=false,
+	stepnumber=1,                       % numeruj co jedną linię
+	emphstyle=\color{orange},        % Kolor wyróżnionych poleceń
+}
+
+\lstset{style=bash, tabsize=4, literate= {ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'n}}1 {ó}{{\'o}}1 {ś}{{\'s}}1 {ż}{{\.z}}1 {ź}{{\'z}}1 {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'N}}1 {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ż}{{\.Z}}1 {Ź}{{\'Z}}1 }
+
+\newcommand{\testcolor}[1]{\colorbox{#1}{\textcolor{#1}{test}}~\texttt{#1}}
+
+\usefonttheme[onlymath]{serif}
+
+\titlebackgroundpo
+
+\newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
+
+% Spisy treści na początku sekcji.
+\AtBeginSection[]{
+	\begin{frame}<beamer>
+		\frametitle{Spis treści}
+		\begin{columns}[T]
+			\begin{column}{.45\textwidth}
+				\tableofcontents[currentsection,sections=1-4]
+			\end{column}
+			\begin{column}{.45\textwidth}
+				\tableofcontents[currentsection,sections=5-10]
+			\end{column}
+		\end{columns}
+	\end{frame}
+}
+
+% Jednostki i konfiguracja bibliografii.
+\makeatletter
+\def\convertto#1#2{\strip@pt\dimexpr #2*65536/\number\dimexpr 1#1}
+\makeatother
+
+\usepackage{csquotes}           % Umożliwia poprawne cudzysłowy, należy dodac jak korzystamy z bibera aby wyeliminować komunkaty z ostrzezeniem
+\usepackage[backend=biber, style=ieee,  citestyle=numeric-comp, sorting=nyt, maxnames=99,minnames=1]{biblatex} % pakiet do bibliografii, z dodaniem do 99 autorów, numeric, authoryear, style=ieee, citestyle=numeric-comp citestyle=numeric-comp, sorting=nyt,
+\defbibheading{bibliography}{\section*{Literatura}} % Ustaw tytuł sekcji
+\DeclareNameFormat{default}{%
+	\mkbibbold{%
+		\usebibmacro{name:given-family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}%
+	}%
+	\usebibmacro{name:andothers}%
+}
