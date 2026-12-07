@@ -178,6 +178,19 @@
 \newcommand{\course}[1]{\def\@courseLabel{#1}}
 \newcommand{\IDnumber}[1]{\def\@IDnumber{#1}}
 
+% Data na slajdzie tytułowym: automatyczna, ręczna lub ukryta.
+\newif\ifshowlecturedate
+\showlecturedatetrue
+\newcommand{\lecturedate}[1]{%
+  \ifstrequal{#1}{auto}{%
+    \showlecturedatetrue\date{\today}%
+  }{\ifstrequal{#1}{ukryta}{%
+    \showlecturedatefalse\date{}%
+  }{%
+    \showlecturedatetrue\date{#1}%
+  }}%
+}
+
 % Define the title page
 \setbeamertemplate{title page}{%
   \vskip0pt plus 1filll%
@@ -193,7 +206,9 @@
 
     {\usebeamerfont{author}\usebeamercolor[fg]{author}\textbf{\insertauthor} \ifdefempty{\@IDnumber}{}{(\@IDnumber)}}
 
-    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
+    \ifshowlecturedate
+      {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
+    \fi
   \end{beamercolorbox}
 }
 
