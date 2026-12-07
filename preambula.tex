@@ -81,6 +81,26 @@
 
 \titlebackgroundpo
 
+% Wersja PDF: studenci — same slajdy; prowadzacy — notatki po prawej.
+\usepackage{pgfpages}
+\newcommand{\lecturenotes}[1]{%
+  \ifstrequal{#1}{studenci}{%
+    \setbeameroption{hide notes}%
+  }{\ifstrequal{#1}{prowadzacy}{%
+    \setbeameroption{show notes on second screen=right}%
+  }{\PackageError{preambula}{Nieznany tryb notatek: #1}{Uzyj studenci lub prowadzacy.}}}%
+}
+\lecturenotes{studenci}
+
+% Nazwę pliku wynikowego obsługuje latexmkrc; tu sprawdzamy wybór.
+\newcommand{\lectureoutput}[1]{%
+  \ifstrequal{#1}{edycja}{}{%
+    \ifstrequal{#1}{publikacja}{}{%
+      \PackageError{preambula}{Nieznany tryb wyjscia: #1}{Uzyj edycja lub publikacja.}%
+    }%
+  }%
+}
+
 \newcommand{\hrefcol}[2]{\textcolor{cyan}{\href{#1}{#2}}}
 
 % Spisy treści na początku sekcji.

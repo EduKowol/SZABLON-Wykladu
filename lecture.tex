@@ -3,10 +3,21 @@
 
 % Wspólna część szablonu: pakiety, style i konfiguracja motywu.
 % Przy aktualizacji podmieniaj preambula.tex, beamerthemesintef.sty,
-% sintefcolor.sty oraz assets/. Ten plik zawiera ustawienia i treść wykładu.
+% sintefcolor.sty, latexmkrc oraz katalogi assets/ i tools/.
+% Ten plik zawiera ustawienia i treść wykładu.
 \input{preambula.tex}
 
 % Ustawienia tego wykładu.
+% Edycja: lecture.pdf do podglądu w TeXstudio.
+% Publikacja: oba pliki — lecture-studenci.pdf i lecture-prowadzacy.pdf.
+\lectureoutput{edycja}
+% \lectureoutput{publikacja}
+
+% Wersja dla studentów nie zawiera notatek w PDF.
+% Ten wybór dotyczy podglądu; publikacja generuje oba warianty.
+\lecturenotes{studenci}
+% \lecturenotes{prowadzacy}     % slajd po lewej, notatki po prawej
+
 % Data na slajdzie tytułowym — wybierz jedną opcję:
 \lecturedate{auto}              % bieżąca data kompilacji
 % \lecturedate{7 grudnia 2026}  % własna data lub np. semestr zimowy 2026/2027
@@ -40,17 +51,17 @@
 % Plik bibliografii dla tego wykładu.
 \addbibresource{literatura.bib}
 
-% Opcjonalny tryb notatek:
-% \setbeameroption{hide notes}
-% \setbeameroption{show only notes}
-% \setbeameroption{show notes on second screen=right}
-
 \begin{document}
 	\maketitle
 
 \section{Praca ze zdalnym repozytorium}
 %\subsection{Zapis instrukcji warunkowej}
 \begin{frame}{Wprowadzenie}
+    % Notatka prowadzącego: widoczna wyłącznie w trybie prowadzacy.
+    % Własne notatki dodawaj poleceniem \note{...} wewnątrz danego frame.
+    \note{Przykładowa notatka prowadzącego: rozpocznij od pytania
+        do grupy, a następnie omów najważniejsze pojęcia.
+        Przeznacz na wprowadzenie około 3 minut.}
 	\justifying
 	 Praca ze zdalnym repozytorium w Git jest podstawą w zarządzaniu kodem w zespołach, ponieważ umożliwia synchronizację zmian między różnymi komputerami. Zdalne repozytorium to kopia projektu umieszczona na serwerze, która może być współdzielona przez wielu użytkowników, umożliwiając im pracę nad tym samym kodem. 
 \end{frame}	
