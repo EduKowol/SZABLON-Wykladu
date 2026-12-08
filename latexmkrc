@@ -6,6 +6,8 @@
 # Dzięki temu katalog główny projektu zawiera wyłącznie źródła.
 $out_dir = 'build';
 $aux_dir = 'build';
+# LuaLaTeX i Biber korzystają z tego samego katalogu plików pomocniczych.
+$emulate_aux = 1;
 
 # Domyślnym silnikiem projektu jest LuaLaTeX.
 $pdf_mode = 4;
